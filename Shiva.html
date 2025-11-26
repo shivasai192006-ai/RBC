@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RBC — Rail Bearer Cuisine</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e11d1d;
+  --dark:#060606;
+  --muted: rgba(255,255,255,0.75);
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, Arial, system-ui, sans-serif;
+  background:linear-gradient(180deg,var(--dark),#2b0000 50%, var(--dark));
+  color: #fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* HEADER */
+.header{
+  max-width:1100px;
+  margin:0 auto;
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.logo{
+  background:var(--red);
+  color:white;
+  width:56px;height:56px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:18px;box-shadow:0 6px 24px rgba(225,29,29,0.25);
+}
+.title{font-weight:700;font-size:18px}
+.tag{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* NAV */
+.nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:500}
+.cta{background:var(--red);padding:10px 16px;border-radius:10px;color:white;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(225,29,29,0.18)}
+
+/* LAYOUT */
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* HERO */
+.hero{
+  margin:12px auto 28px;padding:18px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start;
+}
+h1{font-size:36px;margin:0 0 12px}
+.lead{color:var(--muted);margin-bottom:18px}
+.hero-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.04);
+  box-shadow:0 12px 40px rgba(0,0,0,0.6)
+}
+.phone-mock{height:420px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#2b0000,#120000);display:flex;flex-direction:column}
+.phone-top{padding:12px;color:var(--muted);font-size:13px}
+.order-card{margin:14px;padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800}
+
+/* STATS */
+.stats{display:flex;gap:12px;margin-top:16px}
+.stat{background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;width:120px;text-align:center}
+
+/* POPULAR */
+.section{max-width:1100px;margin:20px auto;padding:32px}
+.section h2{font-size:28px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+.item{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);
+  display:flex;flex-direction:column;gap:8px;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.item:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+.item .top{display:flex;gap:12px;align-items:center}
+.thumb{width:84px;height:64px;border-radius:8px;flex-shrink:0;object-fit:cover;border:1px solid rgba(255,255,255,0.06)}
+.badge{background:rgba(255,255,255,0.06);padding:6px 8px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+/* ACTIONS */
+.row{display:flex;gap:8px;margin-top:auto;align-items:center}
+.btn{background:var(--red);border:none;padding:8px 12px;border-radius:8px;color:white;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+/* CART / SIDEBAR */
+.cart-btn{
+  position:fixed;right:20px;bottom:20px;background:var(--red);border-radius:999px;padding:14px 18px;font-weight:800;border:none;box-shadow:0 12px 36px rgba(225,29,29,0.25);z-index:4000;cursor:pointer;
+}
+.cart-count{background:#fff;color:#000;padding:4px 8px;border-radius:999px;font-size:13px;margin-left:8px;display:inline-block}
+
+/* QR DEMO */
+.qrwrap{display:flex;gap:18px;align-items:center;margin-top:18px}
+.qrbox{background:white;padding:12px;border-radius:8px;color:black}
+.small{font-size:13px;color:var(--muted)}
+
+/* FOOTER */
+.footer{max-width:1100px;margin:40px auto;padding:24px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid rgba(255,255,255,0.04)}
+
+/* MODALS */
+.modal{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(3px);z-index:6000;
+  align-items:center;justify-content:center;padding:24px;
+}
+.panel{
+  background:linear-gradient(180deg,#1b0000,#2b0000);border-radius:12px;padding:18px;width:100%;max-width:760px;border:1px solid rgba(255,255,255,0.06);
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  color: #fff;
+}
+.flex{display:flex;gap:12px;align-items:center}
+.grid-2{display:grid;grid-template-columns:1fr 320px;gap:18px}
+.close{float:right;color:#ccc;cursor:pointer;font-size:18px;margin-top:-6px}
+
+/* PAYMENT OPTIONS */
+.pay-tabs{display:flex;gap:8px;margin-top:8px}
+.tab{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);cursor:pointer}
+.tab.active{background:rgba(255,255,255,0.03);font-weight:800}
+
+/* ORDER SUMMARY */
+.summary{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04)}
+.line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+.line:last-child{border-bottom:0}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr; padding:18px}
+  .phone-mock{height:320px}
+  h1{font-size:28px}
+  .grid-2{grid-template-columns:1fr}
+  .panel{max-width:540px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">RBC</div>
+    <div>
+      <div class="title">Rail Bearer Cuisine</div>
+      <div class="tag">No fear of food, while RBC is here.</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#how">How it works</a>
+    <a href="#popular">Menu</a>
+    <a href="#partners">Partners</a>
+    <a class="cta" href="#" onclick="openOrder()">Download App</a>
+  </nav>
+</header>
+
+<section class="hero container">
+  <div>
+    <h1>Fresh meals, delivered straight to your seat — verified by QR.</h1>
+    <p class="lead">RBC connects quality kitchens and station partners to deliver hygienic food to train passengers using PNR and QR verification.</p>
+
+    <div class="hero-card">
+      <div class="stats">
+        <div class="stat"><div class="small">Avg delivery</div><div style="font-weight:800">25–35 min</div></div>
+        <div class="stat"><div class="small">Stations</div><div style="font-weight:800">120+</div></div>
+        <div class="stat"><div class="small">Partners</div><div style="font-weight:800">300+</div></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <button class="btn" onclick="openCart()">Order Now</button>
+        <button class="btn ghost" onclick="showQR()">Show QR demo</button>
+      </div>
+    </div>
+
+    <div id="qrModal" style="display:none;margin-top:12px">
+      <div class="qrwrap">
+        <div class="qrbox"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=RBC%20PNR%20123456" alt="qr"></div>
+        <div>
+          <div style="font-weight:700">Passenger QR</div>
+          <div class="small">Open this on your phone and show to the delivery agent.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="phone-mock">
+    <div class="phone-top">Train: 12627 • Coach: B2 • Seat: 32</div>
+    <div style="padding:12px;flex:1;display:flex;flex-direction:column">
+      <div class="order-card">
+        <div>
+          <div style="font-weight:700">Masala Dosa</div>
+          <div class="small">Partner: Express Kitchens</div>
+        </div>
+        <div class="price">₹120</div>
+      </div>
+
+      <div class="order-card" style="margin-top:10px">
+        <div>
+          <div style="font-weight:700">Hyderabadi Biryani</div>
+          <div class="small">Partner: Royal Biryani</div>
+        </div>
+        <div class="price">₹220</div>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:13px">Show this QR to the delivery agent for verification</div>
+
+      <div style="margin-top:12px">
+        <div class="qrwrap">
+          <div class="qrbox"><img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=RBC%20ORDER%201234" alt="qr"></div>
+          <div class="small">Agent scanner result: <strong style="color:var(--red)">Verified</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="popular" class="section container">
+  <h2>Popular Dishes Loved by Passengers</h2>
+  <p class="small">Handpicked favourites — hygienic, fresh, and packed for travel.</p>
+
+  <div class="grid" id="menuGrid">
+    <!-- items injected by JS -->
+  </div>
+</section>
+
+<section id="partners" class="section container">
+  <h2>Partner Kitchens & Stations</h2>
+  <p class="small">We work with local dhabas, station canteens and certified kitchens.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+    <div class="badge">Local Dhaba</div>
+    <div class="badge">Station Canteen</div>
+    <div class="badge">Express Kitchens</div>
+    <div class="badge">Regional Sweets</div>
+  </div>
+</section>
+
+<div class="footer">
+  © <span id="year"></span> Rail Bearer Cuisine — Built with ❤ in Bengaluru.
+</div>
+
+<!-- CART BUTTON -->
+<button class="cart-btn" onclick="openCart()">
+  Cart <span id="cartCount" class="cart-count">0</span>
+</button>
+
+<!-- CART / CHECKOUT MODAL -->
+<div id="cartModal" class="modal" role="dialog" aria-modal="true">
+  <div class="panel">
+    <span class="close" onclick="closeCart()">&times;</span>
+    <div class="grid-2">
+      <div>
+        <h3>Your Order</h3>
+        <div id="cartItems" style="margin-top:8px"></div>
+
+        <div style="margin-top:12px">
+          <label class="small">Promo code</label>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <input id="promoInput" placeholder="ENTER PROMO" style="flex:1;padding:8px;border-radius:8px;background:#000;border:1px solid rgba(255,255,255,0.04);color:#fff">
+            <button class="btn ghost" onclick="applyPromo()">Apply</button>
+          </div>
+          <div id="promoMsg" class="small" style="margin-top:8px;color:var(--muted)"></div>
+        </div>
+
+      </div>
+
+      <div>
+        <h3>Summary</h3>
+        <div class="summary" id="orderSummary">
+          <!-- summary lines -->
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="btn" style="width:100%;margin-top:8px" onclick="openPayment()">Proceed to Pay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL (Extended) -->
+<div id="paymentModal" class="modal">
+  <div class="panel" style="max-width:900px">
+    <span class="close" onclick="closePayment()">&times;</span>
+    <div class="grid-2">
+      <div>
+        <h3>Choose Payment</h3>
+
+        <div style="margin-top:8px">
+          <div class="pay-tabs">
+            <div class="tab active" data-tab="razor" onclick="switchTab(event)">Razorpay (Sim)</div>
+            <div class="tab" data-tab="card" onclick="switchTab(event)">Card</div>
+            <div class="tab" data-tab="upi" onclick="switchTab(event)">UPI QR</div>
+            <div class="tab" data-tab="cod" onclick="switchTab(event)">Pay on Delivery</div>
+          </div>
+        </div>
+
+        <div id="tabContent" style="margin-top:14px">
+          <!-- razorpay simulation -->
+          <div class="tabpane" data-id="razor">
+            <p class="small">Fast checkout powered by RBC payments — simulated for demo.</p>
+            <div style="margin-top:12px">
+              <div style="font-size:14px;color:var(--muted)">Order ID</div>
+              <div id="payOrderId" style="font-weight:800;margin-top:6px">RBC-XXXX</div>
+              <div style="margin-top:10px">
+                <div style="font-size:13px;color:var(--muted)">Amount</div>
+                <div id="payAmount" style="font-weight:900;font-size:20px;margin-top:6px">₹0</div>
+              </div>
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <button class="btn" onclick="simulateRazor()">Pay with Razor (Sim)</button>
+                <button class="btn ghost" onclick="openUpiQR()">Open UPI QR</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- card -->
+          <div class="tabpane" data-id="card" style="display:none">
+            <div style="margin-top:6px">
+              <label class="small">Card Number</label>
+              <input id="cardNum" placeholder="4242 4242 4242 4242" style="width:100%;padding:10px;border-radius:8px;background:#000;border:1px solid rgba(255,255,255,0.04);color:#fff;margin-top:6px">
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <input id="cardExp" placeholder="MM/YY" style="flex:1;padding:10px;border-radius:8px;background:#000;border:1px solid rgba(255,255,255,0.04);color:#fff">
+                <input id="cardCvv" placeholder="CVV" style="width:120px;padding:10px;border-radius:8px;background:#000;border:1px solid rgba(255,255,255,0.04);color:#fff">
+              </div>
+              <button class="btn" style="width:100%;margin-top:12px" onclick="simulateCard()">Pay ₹<span id="cardPayAmt">0</span></button>
+            </div>
+          </div>
+
+          <!-- upi -->
+          <div class="tabpane" data-id="upi" style="display:none">
+            <div style="margin-top:6px">
+              <div class="small">Scan this UPI QR with any UPI app to pay (demo)</div>
+              <div style="margin-top:12px" class="qrwrap">
+                <div class="qrbox" id="upiQr">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=RBC%20PAY%20DEMO" alt="upi">
+                </div>
+                <div>
+                  <div style="font-weight:700">Amount</div>
+                  <div id="upiAmt" class="small" style="margin-top:6px;color:var(--muted)">₹0</div>
+                  <div style="margin-top:16px">
+                    <button class="btn" onclick="simulateUpi()">I have paid</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- cod -->
+          <div class="tabpane" data-id="cod" style="display:none">
+            <div style="margin-top:8px">
+              <p class="small">Pay to agent on delivery. A small convenience charge may apply.</p>
+              <div style="margin-top:8px">
+                <button class="btn" onclick="confirmCOD()">Confirm COD</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <h3>Order Summary</h3>
+        <div class="summary" id="paymentSummary"></div>
+        <div style="margin-top:8px">
+          <div class="small">Delivery to:</div>
+          <input id="pnrInput" placeholder="Enter PNR or Coach/Seat (optional)" style="width:100%;padding:8px;border-radius:8px;background:#000;border:1px solid rgba(255,255,255,0.04);color:#fff;margin-top:8px">
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn" style="width:100%;" onclick="generateInvoice()">Generate Invoice</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER CONFIRMATION -->
+<div id="confirmModal" class="modal">
+  <div class="panel" style="max-width:520px;text-align:center">
+    <h2>Order Confirmed 🎉</h2>
+    <div style="margin-top:6px;color:var(--muted)">Thank you! Your food is being prepared.</div>
+    <div style="margin-top:12px;font-weight:800" id="confirmOrderId">RBC-0000</div>
+    <div style="margin-top:12px" id="confirmQr" class="qrwrap">
+      <!-- generated QR -->
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn" onclick="closeConfirm()">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* -------------------------
+   Menu + cart logic
+   ------------------------- */
+const menu = [
+  {id:1,name:'Hyderabadi Biryani',desc:'Aromatic & spicy',price:220, img:'https://images.unsplash.com/photo-1604908177522-3f3c8b7a3f3b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6d2f7fe57b9b8e06'},
+  {id:2,name:'Masala Dosa',desc:'Crispy dosa with chutney',price:120, img:'https://images.unsplash.com/photo-1604909053144-1a9f1b0f1b1b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd'},
+  {id:3,name:'Veg Thali',desc:'Homely complete meal',price:140, img:'https://images.unsplash.com/photo-1608747701787-df7d2b8b8b8b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh'},
+  {id:4,name:'Paneer Butter Masala',desc:'Creamy & rich',price:180, img:'https://images.unsplash.com/photo-1604908177522-3f3c8b7a3f3b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl'},
+  {id:5,name:'Idli Vada',desc:'Light breakfast',price:70, img:'https://images.unsplash.com/photo-1604908177522-3f3c8b7a3f3b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=mnop'},
+  {id:6,name:'Chicken Biryani',desc:'Hot & tasty',price:200, img:'https://images.unsplash.com/photo-1604909053144-1a9f1b0f1b1b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=qrst'},
+  {id:7,name:'Fried Rice',desc:'Indo-Chinese favorite',price:110, img:'https://images.unsplash.com/photo-1608747701787-df7d2b8b8b8b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=uvwx'},
+  {id:8,name:'Chapati & Curry',desc:'Light & homely',price:100, img:'https://images.unsplash.com/photo-1604908177522-3f3c8b7a3f3b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=yz01'}
+];
+
+let cart = {}; // {id: qty}
+let promo = null; // {code, type, value}
+const deliveryFee = 30;
+const taxRate = 0.05; // 5%
+
+function renderMenu(){
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  menu.forEach(m=>{
+    const div = document.createElement('div');
+    div.className='item';
+    div.innerHTML = `
+      <div class="top">
+        <img class="thumb" src="${m.img}" alt="${m.name}" onerror="this.style.display='none'">
+        <div style="flex:1;text-align:left">
+          <div style="font-weight:800">${m.name}</div>
+          <div class="small">${m.desc}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:900">₹${m.price}</div>
+          <div class="badge">Most ordered</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" onclick="addToCart(${m.id})">Add</button>
+        <button class="btn ghost" onclick="viewDetails('${m.name.replace(/'/g,'\\\'')}','${m.desc.replace(/'/g,'\\\'')}',${m.price})">Details</button>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function updateCartCount(){
+  const count = Object.values(cart).reduce((s,q)=>s+q,0);
+  document.getElementById('cartCount').innerText = count;
+}
+
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartCount();
+  toast('Added to cart');
+  renderCartItems();
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  updateCartCount();
+  renderCartItems();
+}
+
+function changeQty(id, delta){
+  cart[id] = Math.max(0,(cart[id] || 0) + delta);
+  if(cart[id] === 0) delete cart[id];
+  updateCartCount();
+  renderCartItems();
+}
+
+function viewDetails(n,d,p){
+  alert(n + '\n' + d + '\nPrice: ₹' + p);
+}
+
+function toast(msg){
+  // tiny temporary toast
+  const el = document.createElement('div');
+  el.style.position='fixed';
+  el.style.bottom='90px';
+  el.style.left='50%';
+  el.style.transform='translateX(-50%)';
+  el.style.background='rgba(0,0,0,0.8)';
+  el.style.padding='10px 14px';
+  el.style.borderRadius='8px';
+  el.style.zIndex=10000;
+  el.innerText = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1600);
+}
+
+/* -------------------------
+   Cart modal rendering
+   ------------------------- */
+function renderCartItems(){
+  const el = document.getElementById('cartItems');
+  el.innerHTML = '';
+  const ids = Object.keys(cart).map(Number);
+  if(ids.length === 0){
+    el.innerHTML = '<div class="small" style="color:var(--muted)">Your cart is empty. Add tasty food to your order!</div>';
+  } else {
+    ids.forEach(id=>{
+      const item = menu.find(m=>m.id===id);
+      const qty = cart[id];
+      const row = document.createElement('div');
+      row.className = 'order-card';
+      row.style.display = 'flex';
+      row.style.justifyContent = 'space-between';
+      row.innerHTML = `
+        <div>
+          <div style="font-weight:700">${item.name} <span class="small" style="color:var(--muted);font-weight:400">x${qty}</span></div>
+          <div class="small" style="color:var(--muted)">${item.desc}</div>
+          <div style="margin-top:8px;display:flex;gap:6px;align-items:center">
+            <button class="btn ghost" onclick="changeQty(${id},-1)">-</button>
+            <div style="min-width:28px;text-align:center">${qty}</div>
+            <button class="btn" onclick="changeQty(${id},1)">+</button>
+            <button class="btn ghost" style="margin-left:8px" onclick="removeFromCart(${id})">Remove</button>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:900">₹${item.price * qty}</div>
+        </div>
+      `;
+      el.appendChild(row);
+    });
+  }
+  updateSummary();
+}
+
+/* -------------------------
+   Summary & promos
+   ------------------------- */
+function calcSubtotal(){
+  return Object.entries(cart).reduce((sum,[id,q])=>{
+    const item = menu.find(m=>m.id===Number(id));
+    return sum + item.price * q;
+  },0);
+}
+
+function updateSummary(){
+  const s = calcSubtotal();
+  let discount = 0;
+  if(promo){
+    if(promo.type === 'flat') discount = promo.value;
+    else if(promo.type === 'pct') discount = Math.round(s * promo.value);
+  }
+  const taxed = Math.round((s - discount) * taxRate);
+  const total = Math.max(0, s - discount + taxed + (Object.keys(cart).length ? deliveryFee : 0));
+  const summaryEl = document.getElementById('orderSummary');
+  summaryEl.innerHTML = `
+    <div class="line"><div>Items</div><div>₹${s}</div></div>
+    <div class="line"><div>Discount</div><div>- ₹${discount}</div></div>
+    <div class="line"><div>Tax (5%)</div><div>₹${taxed}</div></div>
+    <div class="line"><div>Delivery</div><div>₹${Object.keys(cart).length ? deliveryFee : 0}</div></div>
+    <div class="line" style="font-weight:800"><div>Total</div><div>₹${total}</div></div>
+  `;
+  // also update payment summary section if open
+  const paySummary = document.getElementById('paymentSummary');
+  if(paySummary){
+    paySummary.innerHTML = summaryEl.innerHTML;
+  }
+  // update amounts in payment panel
+  document.getElementById('payAmount').innerText = '₹' + total;
+  document.getElementById('cardPayAmt').innerText = total;
+  document.getElementById('upiAmt').innerText = '₹' + total;
+  // order id
+  document.getElementById('payOrderId').innerText = generateOrderId();
+}
+
+function applyPromo(){
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  const msg = document.getElementById('promoMsg');
+  if(!code){ msg.innerText = 'Enter a promo code'; return; }
+  // demo promo handling
+  if(code === 'RBC50'){
+    promo = {code:'RBC50', type:'flat', value:50};
+    msg.innerText = 'RBC50 applied: ₹50 off';
+  } else if(code === 'WELCOME10'){
+    promo = {code:'WELCOME10', type:'pct', value:0.10};
+    msg.innerText = 'WELCOME10 applied: 10% off';
+  } else {
+    promo = null;
+    msg.innerText = 'Invalid promo';
+  }
+  updateSummary();
+}
+
+/* -------------------------
+   Modals open/close
+   ------------------------- */
+function openCart(){
+  renderCartItems();
+  document.getElementById('cartModal').style.display = 'flex';
+}
+function closeCart(){ document.getElementById('cartModal').style.display = 'none'; }
+function showQR(){
+  const el = document.getElementById('qrModal');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+function openOrder(){ alert('Ordering flow is a demo. App download coming soon!'); }
+
+/* -------------------------
+   Payment flow (extended)
+   ------------------------- */
+function openPayment(){
+  const subtotal = calcSubtotal();
+  if(subtotal === 0){
+    alert('Your cart is empty!');
+    return;
+  }
+  updateSummary();
+  // prepare payment modal
+  document.getElementById('paymentModal').style.display = 'flex';
+}
+function closePayment(){ document.getElementById('paymentModal').style.display = 'none'; }
+
+function switchTab(evt){
+  const tab = evt.currentTarget;
+  const id = tab.getAttribute('data-tab');
+  // toggle active
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  // show/hide panes
+  document.querySelectorAll('.tabpane').forEach(p=>{
+    p.style.display = p.getAttribute('data-id') === id ? 'block' : 'none';
+  });
+}
+
+function generateOrderId(){
+  // ephemeral order id
+  const now = Date.now().toString().slice(-6);
+  return 'RBC-' + now;
+}
+
+/* Simulated Razorpay flow */
+function simulateRazor(){
+  // simple simulated flow: pay success after 1s
+  const amtText = document.getElementById('payAmount').innerText || '₹0';
+  const id = generateOrderId();
+  document.getElementById('payOrderId').innerText = id;
+  // fake redirect/checkout
+  toast('Opening secure checkout...');
+  setTimeout(()=>{
+    // success
+    onPaymentSuccess({method:'razorpay', orderId: id, amount: amtText});
+  },900);
+}
+
+/* Card payment simulation */
+function simulateCard(){
+  const card = document.getElementById('cardNum').value.trim();
+  if(!card){ alert('Enter card number (demo)'); return; }
+  const id = generateOrderId();
+  const amt = document.getElementById('cardPayAmt').innerText || '0';
+  toast('Processing card...');
+  setTimeout(()=> onPaymentSuccess({method:'card', orderId: id, amount: '₹' + amt}), 900);
+}
+
+/* UPI simulation */
+function openUpiQR(){
+  // switch to UPI tab for user
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const t = Array.from(document.querySelectorAll('.tab')).find(x=>x.dataset.tab==='upi');
+  if(t) t.classList.add('active');
+  switchTab({currentTarget:t});
+}
+function simulateUpi(){
+  const id = generateOrderId();
+  onPaymentSuccess({method:'upi', orderId: id, amount: document.getElementById('upiAmt').innerText});
+}
+
+/* COD */
+function confirmCOD(){
+  const id = generateOrderId();
+  onPaymentSuccess({method:'cod', orderId: id, amount: 'Pay on delivery'});
+}
+
+/* common success handler */
+function onPaymentSuccess(info){
+  // clear cart, show confirmation
+  const orderId = info.orderId || generateOrderId();
+  const modal = document.getElementById('confirmModal');
+  document.getElementById('confirmOrderId').innerText = orderId;
+  // generate QR that encodes order id & amt (using qrserver)
+  const amt = info.amount || document.getElementById('payAmount').innerText;
+  const qrData = encodeURIComponent(orderId + ' | ' + amt);
+  const qrHtml = `<div class="qrbox"><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${qrData}" alt="qr"></div>`;
+  document.getElementById('confirmQr').innerHTML = qrHtml;
+  modal.style.display = 'flex';
+  // reset cart & UI
+  cart = {};
+  promo = null;
+  updateCartCount();
+  updateSummary();
+  closePayment();
+  closeCart();
+}
+
+/* invoice generator (demo) */
+function generateInvoice(){
+  // In a real app you'd create / download invoice. Here we just show toast and prepare payment amounts
+  toast('Invoice generated (demo)');
+  updateSummary();
+}
+
+/* helper for manual close */
+function closeConfirm(){ document.getElementById('confirmModal').style.display = 'none'; }
+
+/* small helpers */
+document.getElementById('year').innerText = new Date().getFullYear();
+renderMenu();
+updateCartCount();
+updateSummary();
+
+/* accessibility: close modals on outside click */
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('click', (e)=>{
+    if(e.target === m){
+      m.style.display = 'none';
+    }
+  });
+});
+
+// small keyboard support: Esc closes top modal
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape'){
+    document.querySelectorAll('.modal').forEach(m=>m.style.display='none');
+  }
+});
+</script>
+</body>
+</html>
